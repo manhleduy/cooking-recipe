@@ -1,0 +1,51 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type UserModel {
+  id: Int!
+  email: String!
+  name: String
+  posts: [PostModel!]!
+}
+
+type PostModel {
+  id: Int!
+  title: String!
+  content: String!
+  authorId: Float!
+  author: UserModel!
+}
+
+type Query {
+  hello: String!
+  users: [UserModel!]!
+  user(email: String!): UserModel!
+  userById(id: Float!): UserModel!
+  posts: [PostModel!]!
+  filteredPosts(filter: PostFilterInput): [PostModel!]!
+  post(id: Float!): PostModel!
+}
+
+input PostFilterInput {
+  search: String
+  sortBy: String
+  sortOrder: String
+}
+
+type Mutation {
+  createUser(data: CreateUserInput!): UserModel!
+  createPost(data: CreatePostInput!): PostModel!
+  deletePost(id: Float!): PostModel!
+}
+
+input CreateUserInput {
+  email: String!
+  name: String
+}
+
+input CreatePostInput {
+  title: String!
+  content: String!
+  authorId: Int!
+}
