@@ -43,6 +43,27 @@ export class PostsService{
       })
     }
 
+    aggregatePost() {
+      return this.prisma.post.aggregate({
+        _count: {
+          id: true,
+          _all: true,
+        },
+        _min: {
+          id: true,
+        },
+        _max: {
+          id: true,
+        },
+        _avg: {
+          id: true,
+        },
+        _sum: {
+          id: true,
+        },
+      });
+    }
+
     findOne(id: number){
         return this.prisma.post.findUnique({
           where: {id},

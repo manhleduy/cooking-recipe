@@ -5,8 +5,8 @@ import { Args } from "@nestjs/graphql";
 import { CreatePostInput } from "./dto/post.create.input";
 import { UsersService } from "../users/user.service";
 import { UserModel } from "../users/models/user.model";
-import { filter } from "rxjs";
 import { PostFilterInput } from "./dto/post.filter.input";
+import { PostStatusModel } from "./models/post.status.model";
 @Resolver(()=>PostModel)
 export class PostsResolver{
     constructor(
@@ -17,6 +17,11 @@ export class PostsResolver{
     @Query(()=>[PostModel])
     posts(){
         return this.postsService.findAll();
+    }
+    @Query(()=> PostStatusModel)
+    aggregatePost(){
+        
+        return this.postsService.aggregatePost();
     }
     
     @Query(()=>[PostModel])
@@ -29,11 +34,13 @@ export class PostsResolver{
     post(@Args('id') id: number){
         return this.postsService.findOne(id);
     }
+
     
     @ResolveField(() => UserModel)
     author(@Parent() post: PostModel){
         return this.userService.findOneWithId(post.authorId);
     }
+
     
 
     @Mutation(()=>PostModel)

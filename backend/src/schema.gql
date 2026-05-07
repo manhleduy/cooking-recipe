@@ -17,12 +17,30 @@ type PostModel {
   author: UserModel!
 }
 
+type PostNumberAggregateModel {
+  id: Int
+}
+
+type PostCountAggregateModel {
+  id: Int!
+  _all: Int!
+}
+
+type PostStatusModel {
+  _avg: PostNumberAggregateModel!
+  _count: PostCountAggregateModel!
+  _max: PostNumberAggregateModel!
+  _min: PostNumberAggregateModel!
+  _sum: PostNumberAggregateModel!
+}
+
 type Query {
   hello: String!
   users: [UserModel!]!
   user(email: String!): UserModel!
   userById(id: Float!): UserModel!
   posts: [PostModel!]!
+  aggregatePost: PostStatusModel!
   filteredPosts(filter: PostFilterInput): [PostModel!]!
   post(id: Float!): PostModel!
 }

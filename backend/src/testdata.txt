@@ -1,0 +1,27 @@
+mutation {
+  createPost(data: {
+        title: "First post",
+        content: "Hello",
+        authorId: 1 }) {
+    id
+    title
+    content
+    authorId
+  }
+}
+mutation {
+  createPost(data: {
+        title: "Second post",
+        content: "Olleh",
+        authorId: 2 }) {
+    id
+    title
+    content
+    authorId
+  }
+}
+mutation {
+  createUser(data: { email: "a@test.com", name: "A" }) {
+    id
+  }
+}
